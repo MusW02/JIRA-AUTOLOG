@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Jira Time Tracker",
+  "version": "1.0.0",
+  "description": "Automatically track time spent on Jira tickets. Detects status changes and runs a timer from In Progress to Done.",
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.atlassian.net/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.atlassian.net/*"],
+      "js": ["content/interceptor.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": ["*://*.atlassian.net/*"],
+      "js": ["shared/constants.js", "shared/utils.js", "content/content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    },
+    "default_title": "Jira Time Tracker"
+  },
+  "options_page": "options/options.html"
+}
