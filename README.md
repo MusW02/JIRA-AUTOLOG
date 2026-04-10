@@ -68,12 +68,12 @@ No popups. No manual entry. No interruptions.
 ### On the Scrum Board
 
 ```
-┌──────────┐     ┌──────────────┐     ┌──────────┐
-│  TO DO   │     │ IN PROGRESS  │     │   DONE   │
-│          │────▶│              │────▶│          │
-│          │     │  ⏱ Timer     │     │  📝 Work │
-│          │     │  starts!     │     │  logged! │
-└──────────┘     └──────────────┘     └──────────┘
+┌──────────┐      ┌──────────────┐      ┌──────────┐
+│  TO DO   │      │ IN PROGRESS  │      │   DONE   │
+│          │────▶│               │────▶│          │
+│          │      │  ⏱ Timer    │      │  📝 Work │
+│          │      │  starts!     │      │  logged! │
+└──────────┘      └──────────────┘      └──────────┘
 ```
 
 1. The extension scans all tickets visible on the board
@@ -128,16 +128,16 @@ Right-click icon → **Options** → **Export CSV**
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│                    JIRA TAB                          │
-│                                                      │
-│  ┌─────────────────┐    ┌─────────────────────────┐  │
-│  │  interceptor.js  │    │      content.js          │  │
-│  │  (document_start)│    │    (document_idle)       │  │
-│  │                  │    │                          │  │
-│  │  Intercepts      │───▶│  Polls ticket statuses  │  │
-│  │  fetch/XHR       │    │  via Jira REST API      │  │
-│  │  before Jira     │    │  every 5 seconds         │  │
-│  └─────────────────┘    └───────────┬─────────────┘  │
+│                    JIRA TAB                           │
+│                                                       │
+│  ┌─────────────────┐    ┌─────────────────────────┐   │
+│  │  interceptor.js  │    │      content.js        │   │
+│  │  (document_start)│    │    (document_idle)     │   │
+│  │                  │    │                        │   │
+│  │  Intercepts      │───▶│  Polls ticket statuses │  │
+│  │  fetch/XHR       │    │  via Jira REST API     │   │
+│  │  before Jira     │    │  every 5 seconds       │   │
+│  └─────────────────┘    └───────────┬─────────────┘   │
 │                                     │                 │
 └─────────────────────────────────────┼─────────────────┘
                                       │ chrome.runtime
